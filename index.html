@@ -43,6 +43,7 @@ th{background:var(--th);color:var(--blue)}
 nav button:hover,nav button:focus-visible{color:var(--blue);box-shadow:inset 3px 0 0 var(--acc)}
 li::marker{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+section>div.fold>div.tip{border-left:4px solid var(--acc)}.tip>b{color:var(--blue)}
 </style>
 </head>
 <body><nav aria-label="索引"></nav>
@@ -56,7 +57,15 @@ li::marker{color:var(--acc)}
 <section><h2><button class="fh" aria-expanded="false">關卡</button></h2><div class="fold" hidden><div><ul><li><b>第 1 關：甲板</b>，3 處火源（一般、油類、電氣）</li><li><b>第 2 關：機艙</b>，4 處火源（多一處油火）</li></ul>所有火源熄滅就過關。</div></div></section>
 <section><h2><button class="fh" aria-expanded="false">操作方式</button></h2><div class="fold" hidden><div><ul><li><b>Grip</b>：抓取</li><li><b>板機</b>：噴射滅火器</li><li><b>搖桿</b>：移動與轉向</li><li>跟著黃色標記，就知道下一步做什麼</li></ul></div></div></section>
 <section><h2><button class="fh" aria-expanded="false">P.A.S.S. 滅火步驟</button></h2><div class="fold" hidden><div><ul><li><b>Pull</b>：拔掉保險梢</li><li><b>Aim</b>：對準火焰根部</li><li><b>Squeeze</b>：持續按住板機</li><li><b>Sweep</b>：左右掃射整個火源根部</li></ul></div></div></section>
-<section><h2><button class="fh" aria-expanded="false">選對滅火器</button></h2><div class="fold" hidden><div class="scroll"><table><tr><th>火災</th><th>可以用</th><th>不能用或不建議</th></tr><tr><td>A 一般可燃物</td><td>水、泡沫、乾粉</td><td>CO2</td></tr><tr><td>B 油類</td><td>泡沫、CO2、乾粉</td><td>水</td></tr><tr><td>C 電氣（先斷電）</td><td>CO2、乾粉</td><td>水、泡沫</td></tr></table></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">選對滅火器</button></h2><div class="fold" hidden><div class="scroll"><table><tr><th>火災</th><th>可以用</th><th>不能用或不建議</th></tr><tr><td>A 一般可燃物</td><td>水、泡沫、乾粉</td><td>CO2</td></tr><tr><td>B 油類</td><td>泡沫、CO2、乾粉</td><td>水</td></tr><tr><td>C 電氣（先斷電）</td><td>CO2、乾粉</td><td>水、泡沫</td></tr></table></div><div class="tip"><b>科普小知識</b>
+<ul>
+<li><b>火災分類</b>：A 類普通火災（木材、紙張、塑膠）、B 類油類火災、C 類電氣火災（通電中的設備）、D 類金屬火災（鈉、鎂、鋰等）。</li>
+<li><b>滅火四原理</b>：移開可燃物（拆除）、隔絕氧氣（窒息）、降低溫度（冷卻）、中斷連鎖反應（抑制）。</li>
+<li><b>油火不能用水</b>：水比油重，會沉到油下面受熱沸騰，把燃燒的油噴濺開來。</li>
+<li><b>電氣火災先斷電</b>：水和泡沫會導電，有觸電危險。</li>
+<li><b>CO₂ 滅火器</b>：噴出時非常冰冷，手別碰噴嘴以免凍傷；狹小密閉空間使用有窒息危險。</li>
+<li><b>乾粉滅火器</b>：可用於 A、B、C 類，但粉末會擋住視線，也可能損壞精密電子設備。</li>
+</ul></div></div></section>
 <section><h2><button class="fh" aria-expanded="false">計分</button></h2><div class="fold" hidden><div>每關從 100 分開始，選錯滅火器或操作失誤會扣分。油火用水、電氣火災未斷電或用水與泡沫，屬重大違規，直接不合格。</div><div class="scroll"><table><tr><th>等級</th><th>條件</th><th>稱號</th></tr><tr><td>S</td><td>90 分以上</td><td>標準海事消防員</td></tr><tr><td>A</td><td>80–89 分</td><td>合格船員</td></tr><tr><td>B</td><td>70–79 分</td><td>合格船員</td></tr><tr><td>F</td><td>低於 70 分或重大違規</td><td>不合格</td></tr></table></div></div></section>
 <section><h2><button class="fh" aria-expanded="false">使用工具與技術</button></h2><div class="fold" hidden><div class="scroll"><table><tr><th>項目</th><th>工具或技術</th></tr><tr><td>遊戲引擎</td><td>Unity 6（6000.3.25f1）</td></tr><tr><td>程式語言</td><td>C#</td></tr><tr><td>XR 互動</td><td>XR Interaction Toolkit、OpenXR</td></tr><tr><td>測試方式</td><td>XR Device Simulator</td></tr><tr><td>輸入</td><td>Input System（手把操作）</td></tr><tr><td>畫面</td><td>Universal Render Pipeline（URP）</td></tr><tr><td>介面文字</td><td>TextMeshPro</td></tr><tr><td>特效</td><td>Particle System（火焰、噴射）</td></tr><tr><td>網頁</td><td>HTML、CSS、JavaScript，部署於 GitHub Pages</td></tr></table></div><div><ul><li><b>XR Grab</b>：抓取滅火器</li><li><b>XR Socket</b>：滅火器歸位到架上</li><li><b>粒子碰撞</b>：判斷噴射是否打中火源根部</li><li><b>移動</b>：瞬移與連續移動</li></ul></div></div></section>
 </div>
