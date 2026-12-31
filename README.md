@@ -27,7 +27,7 @@ VR 海事火災應變訓練遊戲（Unity）的遊戲說明與專案架構網頁
 
 | 項目 | 工具或技術 |
 | --- | --- |
-| 遊戲引擎 | Unity 6（6000.3.10f1） |
+| 遊戲引擎 | Unity 6（6000.3.25f1） |
 | 程式語言 | C# |
 | XR 互動 | XR Interaction Toolkit、OpenXR |
 | 測試方式 | XR Device Simulator |
