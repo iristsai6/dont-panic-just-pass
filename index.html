@@ -6,8 +6,8 @@
 <title>Don't Panic, Just PASS 遊戲說明與架構</title>
 <meta name="claude:search" content="VR 海事火災應變訓練遊戲的說明頁。分成遊戲說明與專案架構兩個分頁，有側欄索引可跳到各段落。手機可直接閱讀。">
 <style>
-:root{--bg:#f4f6f7;--card:#fff;--ink:#17242b;--mute:#5d6d75;--line:#d8e0e3;--acc:#c8381f;--code:#e9eef0}
-@media(prefers-color-scheme:dark){:root{--bg:#10181c;--card:#192429;--ink:#e6eef1;--mute:#9bacb3;--line:#2c3b42;--acc:#ff7258;--code:#25343b}}
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1f2a37;--mute:#64748b;--line:#d5dde8;--blue:#1d4e89;--head:#1d4e89;--acc:#f28c28;--code:#e8eef6;--th:#e3ecf7}
+@media(prefers-color-scheme:dark){:root{--bg:#121923;--card:#1b2431;--ink:#e8edf4;--mute:#9aa8ba;--line:#324053;--blue:#8cb8ee;--head:#17365d;--acc:#ff9f43;--code:#27344a;--th:#24344d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
 main{max-width:760px;margin:auto;padding:20px 16px 48px}
@@ -32,6 +32,17 @@ section>div.fold>div{background:var(--card);border:1px solid var(--line);border-
 section h2{position:sticky;top:var(--top,54px);z-index:3;background:var(--bg);border:0;padding:0;margin:20px 0 0;scroll-margin-top:var(--top,54px)}
 .fh{display:flex;justify-content:space-between;width:100%;font:inherit;color:inherit;background:none;border:0;border-left:4px solid var(--acc);border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;text-align:left}
 .fh::after{content:"▾"}.fh[aria-expanded=false]::after{content:"▸"}
+h1,summary{color:var(--blue)}
+header{background:var(--head);border-color:var(--head)}
+header button{background:transparent;color:#fff;border-color:#ffffff66}
+header button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#1f2a37}
+th{background:var(--th);color:var(--blue)}
+.fh{color:var(--blue);border-left-color:var(--blue)}
+.fh::after{color:var(--acc)}
+.fh[aria-expanded=true]{border-left-color:var(--acc);border-bottom-color:var(--acc)}
+nav button:hover,nav button:focus-visible{color:var(--blue);box-shadow:inset 3px 0 0 var(--acc)}
+li::marker{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body><nav aria-label="索引"></nav>
