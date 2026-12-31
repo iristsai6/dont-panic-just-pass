@@ -2,6 +2,10 @@
 
 VR 海事火災應變訓練遊戲（Unity）的遊戲說明與專案架構網頁。
 
+- **課程**：XR 沉浸式互動技術 期末專案
+- **系級**：海事資訊科技系 四年甲班
+- **作者**：蔡异堤
+
 **網站**：https://iristsai6.github.io/dont-panic-just-pass/
 
 ## 遊戲簡介
@@ -19,6 +23,22 @@ VR 海事火災應變訓練遊戲（Unity）的遊戲說明與專案架構網頁
 
 **計分**：每關 100 分起，70 分以上且沒有重大違規才合格。
 
+## 使用工具與技術
+
+| 項目 | 工具或技術 |
+| --- | --- |
+| 遊戲引擎 | Unity 6（6000.3.10f1） |
+| 程式語言 | C# |
+| XR 互動 | XR Interaction Toolkit、OpenXR |
+| 測試方式 | XR Device Simulator |
+| 輸入 | Input System（手把操作） |
+| 畫面 | Universal Render Pipeline（URP） |
+| 介面文字 | TextMeshPro |
+| 特效 | Particle System（火焰、噴射） |
+| 網頁 | HTML、CSS、JavaScript，部署於 GitHub Pages |
+
+主要技術：XR Grab 抓取、XR Socket 歸位、粒子碰撞判定、瞬移與連續移動。
+
 ## 網頁內容
 
 - 「遊戲說明」與「專案架構」兩個分頁
@@ -26,6 +46,11 @@ VR 海事火災應變訓練遊戲（Unity）的遊戲說明與專案架構網頁
 - 章節可折疊（預設收合），標題捲動時固定在上方
 
 ## 版本紀錄
+
+### v1.1（2026-12-31）
+
+- 加入課程、系級與作者資訊
+- 加入使用工具與技術說明
 
 ### v1.0（2026-12-31）
 
