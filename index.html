@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don't Panic, Just PASS 遊戲說明與架構</title>
+<meta name="claude:search" content="VR 海事火災應變訓練遊戲的說明頁。分成遊戲說明與專案架構兩個分頁，有側欄索引可跳到各段落。手機可直接閱讀。">
+<style>
+:root{--bg:#f4f6f7;--card:#fff;--ink:#17242b;--mute:#5d6d75;--line:#d8e0e3;--acc:#c8381f;--code:#e9eef0}
+@media(prefers-color-scheme:dark){:root{--bg:#10181c;--card:#192429;--ink:#e6eef1;--mute:#9bacb3;--line:#2c3b42;--acc:#ff7258;--code:#25343b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;line-height:1.3;margin:0 0 4px}h2{font-size:1.2rem;margin:32px 0 10px;border-left:4px solid var(--acc);padding-left:10px}
+.mute{color:var(--mute);font-size:.9rem}
+section>div,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+code{background:var(--code);border-radius:4px;padding:1px 5px;font-size:.88em;overflow-wrap:anywhere}
+ul,ol{padding-left:20px;margin:8px 0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;padding:8px 12px;align-items:center}
+header button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+header button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+nav{position:fixed;top:0;bottom:0;left:0;width:230px;background:var(--card);border-right:1px solid var(--line);padding:16px;overflow:auto;transform:translateX(-100%);z-index:10;visibility:hidden}
+nav.open{transform:none;visibility:visible}
+nav button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;color:var(--ink);padding:9px 6px;cursor:pointer;border-bottom:1px solid var(--line)}
+h2{scroll-margin-top:64px}
+@media(min-width:900px){body{padding-left:230px}nav{transform:none;visibility:visible}#menu{display:none}}
+section>div.fold{background:none;border:0;padding:0;margin:0}
+section>div.fold[hidden]{display:none}
+section>div.fold>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+section h2{position:sticky;top:var(--top,54px);z-index:3;background:var(--bg);border:0;padding:0;margin:20px 0 0;scroll-margin-top:var(--top,54px)}
+.fh{display:flex;justify-content:space-between;width:100%;font:inherit;color:inherit;background:none;border:0;border-left:4px solid var(--acc);border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;text-align:left}
+.fh::after{content:"▾"}.fh[aria-expanded=false]::after{content:"▸"}
+</style>
+</head>
+<body><nav aria-label="索引"></nav>
+<header><button id="menu">☰ 索引</button><button role="tab" data-t="game">遊戲說明</button><button role="tab" data-t="arch">專案架構</button></header>
+<main>
+<div id="game">
+<h1>Don't Panic, Just PASS</h1>
+<p class="mute">VR 海事火災應變訓練遊戲</p>
+<section><h2><button class="fh" aria-expanded="false">遊戲介紹</button></h2><div class="fold" hidden><div><p><b>別慌，照著 PASS 做就對了。</b></p><p>你是剛登船的船員。船上起火了，你要找到火源、電源總開關和滅火器架，判斷火災類型，選對滅火器把火撲滅。</p></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">遊戲流程</button></h2><div class="fold" hidden><div><ol><li>看開場教學，按下開始</li><li>觀察火災類型，從架上拿一支滅火器</li><li>照 P.A.S.S. 步驟滅火</li><li>看分數、評級和復盤重點</li></ol></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">關卡</button></h2><div class="fold" hidden><div><ul><li><b>第 1 關：甲板</b>，3 處火源（一般、油類、電氣）</li><li><b>第 2 關：機艙</b>，4 處火源（多一處油火）</li></ul>所有火源熄滅就過關。</div></div></section>
+<section><h2><button class="fh" aria-expanded="false">操作方式</button></h2><div class="fold" hidden><div><ul><li><b>Grip</b>：抓取</li><li><b>板機</b>：噴射滅火器</li><li><b>搖桿</b>：移動與轉向</li><li>跟著黃色標記，就知道下一步做什麼</li></ul></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">P.A.S.S. 滅火步驟</button></h2><div class="fold" hidden><div><ul><li><b>Pull</b>：拔掉保險梢</li><li><b>Aim</b>：對準火焰根部</li><li><b>Squeeze</b>：持續按住板機</li><li><b>Sweep</b>：左右掃射整個火源根部</li></ul></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">選對滅火器</button></h2><div class="fold" hidden><div class="scroll"><table><tr><th>火災</th><th>可以用</th><th>不能用或不建議</th></tr><tr><td>A 一般可燃物</td><td>水、泡沫、乾粉</td><td>CO2</td></tr><tr><td>B 油類</td><td>泡沫、CO2、乾粉</td><td>水</td></tr><tr><td>C 電氣（先斷電）</td><td>CO2、乾粉</td><td>水、泡沫</td></tr></table></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">計分</button></h2><div class="fold" hidden><div>每關從 100 分開始，選錯滅火器或操作失誤會扣分。油火用水、電氣火災未斷電或用水與泡沫，屬重大違規，直接不合格。</div><div class="scroll"><table><tr><th>等級</th><th>條件</th><th>稱號</th></tr><tr><td>S</td><td>90 分以上</td><td>標準海事消防員</td></tr><tr><td>A</td><td>80–89 分</td><td>合格船員</td></tr><tr><td>B</td><td>70–79 分</td><td>合格船員</td></tr><tr><td>F</td><td>低於 70 分或重大違規</td><td>不合格</td></tr></table></div></div></section>
+</div>
+<div id="arch" hidden><h1>專案架構</h1>
+<section><h2><button class="fh" aria-expanded="false">Script 分工</button></h2><div class="fold" hidden><div class="scroll"><table><tr><th>分類</th><th>Script</th><th>負責</th></tr><tr><td>管理</td><td>LevelManager</td><td>階段切換、計時、過關、換關</td></tr><tr><td>管理</td><td>ScoreManager</td><td>扣分、評級、復盤</td></tr><tr><td>滅火器</td><td>Extinguisher</td><td>藥劑類型、保險梢、噴射</td></tr><tr><td>滅火器</td><td>SocketManager</td><td>滅火器架、歸位、掉落重生</td></tr><tr><td>滅火器</td><td>ExtinguisherSocket</td><td>只吸附滅火器</td></tr><tr><td>火場</td><td>FireSource</td><td>火的類型、血量、滅火判定</td></tr><tr><td>火場</td><td>FireHitZone</td><td>粒子碰撞（根部、頂端）</td></tr><tr><td>火場</td><td>PowerBox</td><td>電源總開關</td></tr><tr><td>引導與 UI</td><td>GameGuide</td><td>開場教學</td></tr><tr><td>引導與 UI</td><td>HintManager、HintMarker</td><td>浮動提示標記</td></tr><tr><td>引導與 UI</td><td>PassCoach</td><td>P.A.S.S. 下一步提示</td></tr><tr><td>引導與 UI</td><td>HudController</td><td>分數與訊息</td></tr><tr><td>引導與 UI</td><td>ResultPanel</td><td>結算畫面</td></tr></table></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">資料流</button></h2><div class="fold" hidden><div><ul><li>抓起滅火器 → SocketManager → LevelManager</li><li>噴射粒子 → FireHitZone → FireSource → ScoreManager、LevelManager</li><li>分數與階段事件 → HUD、提示、結算畫面</li></ul></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">Scripts</button></h2><div class="fold" hidden><div><ul><li><b>關卡</b>：Briefing → SelectExtinguisher → Fighting → Result</li><li><b>噴射</b>：保險梢拔掉才噴得出來；連續短按會扣分</li><li><b>命中</b>：藥劑正確且打到根部才扣火的血量；只打頂端 3 秒會扣分</li><li><b>熄滅</b>：根部分 3 段，全部歸零就熄火；沒左右掃射會扣分</li><li><b>斷電</b>：PowerBox 切斷電氣火源的電</li><li><b>過關</b>：所有火源熄滅後顯示結算</li></ul></div></div></section>
+<section><h2><button class="fh" aria-expanded="false">Hierarchy</button></h2><div class="fold" hidden><details><summary>Deck_Level01（甲板）</summary><div class="scroll"><pre style="margin:8px 0;font-size:.85rem;line-height:1.5">Environment
+├ Directional Light
+├ Deck
+├ Sea
+└ Rail_N / S / E / W
+Managers
+├ SocketManager
+├ ScoreManager
+├ LevelManager
+├ HintManager
+└ PassCoach
+UI
+├ Guide_Canvas
+├ HUD_Canvas
+└ Result_Canvas
+FireZones
+├ Fire_General
+├ Fire_Oil
+└ Fire_Electrical
+ExtinguisherRack
+├ Rack_Base
+├ Extinguisher_Water
+├ Extinguisher_Foam
+├ Extinguisher_CO2
+├ Extinguisher_Powder
+└ Socket_Water / Foam / CO2 / Powder
+PowerBox
+├ Wall / Cabinet / Slot / Lamp
+├ StatusLabel
+└ LeverPivot → Arm / Knob / PowerSwitch
+XR Origin (XR Rig)
+├ Camera Offset
+└ Locomotion</pre></div><p class="mute">每個火源底下：FireEffect、SparkleEffect、BaseCollider、TopCollider、Canvas</p></details><details><summary>Engine_Level02（機艙）</summary><div class="scroll"><pre style="margin:8px 0;font-size:.85rem;line-height:1.5">Environment_EngineRoom
+├ Floor
+├ Shell
+├ Props
+├ FloorMarks
+└ Lights
+Managers
+├ SocketManager
+├ ScoreManager
+├ LevelManager
+├ HintManager
+└ PassCoach
+UI
+├ Guide_Canvas
+├ HUD_Canvas
+└ Result_Canvas
+FireZones
+├ Fire_General
+├ Fire_Oil
+├ Fire_Electrical
+└ Fire_Oil_2
+ExtinguisherRack
+├ Rack_Base
+├ Extinguisher_Water
+├ Extinguisher_Foam
+├ Extinguisher_CO2
+├ Extinguisher_Powder
+└ Socket_Water / Foam / CO2 / Powder
+PowerBox
+├ Wall / Cabinet / Slot / Lamp
+├ StatusLabel
+└ LeverPivot → Arm / Knob / PowerSwitch
+XR Origin (XR Rig)
+├ Camera Offset
+└ Locomotion</pre></div><p class="mute">每個火源底下：FireEffect、SparkleEffect、BaseCollider、TopCollider、Canvas、FireGlow</p></details></div></section>
+<section><h2><button class="fh" aria-expanded="false">Scenes</button></h2><div class="fold" hidden><div><ul><li><b>Deck_Level01</b>（甲板）：Environment（甲板、海面、欄杆），火源 3 個</li><li><b>Engine_Level02</b>（機艙）：Environment_EngineRoom（牆面、主機、油槽、燈光），火源 4 個</li></ul></div></div></section>
+</div>
+</main><script>
+const nav=document.querySelector('nav'),menu=document.getElementById('menu'),tabs=[...document.querySelectorAll('[data-t]')];
+function fold(h,open){h.firstElementChild.setAttribute('aria-expanded',open);h.nextElementSibling.hidden=!open}
+document.querySelectorAll('section h2').forEach(h=>h.firstElementChild.onclick=()=>{const open=h.nextElementSibling.hidden,stuck=h.parentElement.getBoundingClientRect().top<document.querySelector('header').offsetHeight;fold(h,open);if(stuck&&!open){h.parentElement.scrollIntoView();scrollBy(0,-document.querySelector('header').offsetHeight)}});
+const top_=()=>document.documentElement.style.setProperty('--top',document.querySelector('header').offsetHeight+'px');top_();addEventListener('resize',top_);
+function show(id){id=id==='arch'?'arch':'game';
+tabs.forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===id);document.getElementById(b.dataset.t).hidden=b.dataset.t!==id});
+nav.innerHTML='';document.querySelectorAll('#'+id+' h2').forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>{nav.classList.remove('open');fold(h,true);h.parentElement.scrollIntoView();scrollBy(0,-document.querySelector("header").offsetHeight)};nav.appendChild(b)})}
+tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}scrollTo(0,0)});
+menu.onclick=e=>{e.stopPropagation();nav.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open')});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body></html>
